@@ -1,0 +1,200 @@
+Kubernetes
+Imperative
+list pods
+
+kubectl get pods (--namespace=prod / --all-namespaces) 
+
+Create an NGINX Pod
+
+kubectl run nginx --image=nginx
+
+
+
+Generate POD Manifest YAML file (-o yaml). Don't create it(--dry-run)
+
+kubectl run nginx --image=nginx --dry-run=client -o yaml
+
+
+
+Create a deployment
+
+kubectl create deployment --image=nginx nginx
+
+
+
+Generate Deployment YAML file (-o yaml). Don't create it(--dry-run)
+
+kubectl create deployment --image=nginx nginx --dry-run=client -o yaml
+
+
+
+Generate Deployment YAML file (-o yaml). Don’t create it(–dry-run) and save it to a file.
+
+kubectl create deployment --image=nginx nginx --dry-run=client -o yaml > nginx-deployment.yaml
+
+
+
+Make necessary changes to the file (for example, adding more replicas) and then create the deployment.
+
+kubectl create -f nginx-deployment.yaml
+
+
+
+OR
+
+In k8s version 1.19+, we can specify the --replicas option to create a deployment with 4 replicas.
+
+kubectl create deployment --image=nginx nginx --replicas=4 --dry-run=client -o yaml > nginx-deployment.yaml
+
+Set default namespace
+
+kubectl config set-context $(kubectl config current-context) --namespace=dev
+
+Imperative Object Configuration Files
+Create Objects
+kubectl create -f FILENAME.yml
+
+Update Objects
+edit configuration file
+kubectl replace -f FILENAME.yml
+
+To comletely recreate the object
+kubectl replace --force -f FILENAME.yml
+
+Declarative
+
+Create objects
+kubectl apply -f FILENAME.yml
+kubectl apply -f /path/to/config-files
+
+Update objects
+kubectl apply -f FILENAME.yml
+
+Taints and tolerations
+Taints - Node
+kubectl taint nodes node-name key=value:taint-effect (NoSchedule | PreferNoSchedule | NoExecute )
+
+Tolerations - PODs
+(in pod-definition.yml)
+apiVersion:
+Kind: Pod
+metadata:
+  name: myapp-pod
+spec:
+  containers:
+  - name: nginx-container
+     image: nginx
+
+  tolerations:
+  - key: "app"
+     operator: "Equal"
+     value: "blue"
+     effect: "NoSchedule"
+
+Node selectors
+Label nodes
+kubectl label nodes <node-name> <label-key>=<label-value>
+
+Node selector - PODs
+(in pod-definition.yml)
+apiVersion:
+Kind: Pod
+metadata:
+  name: myapp-pod
+spec:
+  containers:
+  - name: nginx-container
+     image: nginx
+  nodeSelector:
+     size: Large
+
+Node Affinity
+Node Affinity - PODs
+(in pod-definition.yml)
+apiVersion:
+Kind: Pod
+metadata:
+  name: myapp-pod
+spec:
+  containers:
+  - name: nginx-container
+     image: nginx
+  affinity:
+     nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: size
+              operator: In (NotIn | Exists)
+              values:
+              - Large
+              - Medium
+
+DaemonSets
+Source: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+
+Create daemonset
+kubectl create -f <daemonset definition file>.yml
+
+Get / describe daemonsets
+kubectl get / describe daemonsets (daemonset name)
+
+Schedulers
+View events
+kubectl get events -o wide
+
+View scheduler logs
+kubectl logs SCHEDULER --name-space=NAME_SPACE
+
+Logging
+
+Docker
+docker run -d kodecloud/event-simulator
+
+docker logs -f ecf
+
+Kubernetes
+kubectl logs -f POD-NAME (CONTAINER-NAME)
+
+Rolling updates and Rollbacks
+Kubectl rollout status deployment/myapp-deployment
+kubectl rollout history deployment/myapp-deployment
+
+Deployment strategy
+Recreate (destroy all and build new, downtime, not default)
+Rolling update (destroy and recreate one by one, no downtime, default)
+
+Update process
+1. Make a change to deployment-definition.yml
+2. Run kubectl apply -f deployment-definition.yml
+
+Or
+1. kubectl set image deployment <DEPLOYMENT NAME> <CONTAINER NAME>=<CONTAINER IMAGE>:<CONTAINER VERSION>(1.9.1)
+2. Update deployment-definition.yml with the info from step 1
+
+Rollback
+kubectl rollout undo deployment/myapp-deployment
+
+Encode data with bas64
+
+echo -n 'DATA TO ENCODE' | base64 
+
+echo -n 'DATA TO ENCODE' | base64 --decode (to decode)
+
+Get secrets
+
+kubectl get secrets
+
+kubectl describe secrets
+
+kubectl get secret <SECRET NAME> -o yaml (show encrypted secret values)
+
+https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+
+Multi container pods
+
+https://kubernetes.io/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume/
+
+Init containers
+
+https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
