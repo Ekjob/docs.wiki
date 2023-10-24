@@ -1,4 +1,4 @@
-###Create template with cloud image:
+### Create template with cloud image:
 
 RHEL
 
