@@ -198,3 +198,10 @@ https://kubernetes.io/docs/tasks/access-application-cluster/communicate-containe
 Init containers
 
 https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+
+UPDATES
+Remove all workloads form a node:
+kubectl drain <NODENAME> (cordon a node and move pods to another node)
+kubectl cordon <NODENAME> (no pods can be scheduled on the node)
+kubectl uncordon <NODENAME> (pods can be scheduled on the node again)
+
