@@ -200,8 +200,21 @@ Init containers
 https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
 
 UPDATES
-Remove all workloads form a node:
+
+Remove all workloads from a node:
+
 kubectl drain <NODENAME> (cordon a node and move pods to another node)
+
 kubectl cordon <NODENAME> (no pods can be scheduled on the node)
+
 kubectl uncordon <NODENAME> (pods can be scheduled on the node again)
+
+References
+https://kubernetes.io/docs/concepts/overview/kubernetes-api/
+
+Here is a link to kubernetes documentation if you want to learn more about this topic (You don't need it for the exam though):
+
+https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md
+
+https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md
 
