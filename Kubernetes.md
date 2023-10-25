@@ -1,5 +1,5 @@
-Kubernetes
-Imperative
+### Imperative
+
 list pods
 
 kubectl get pods (--namespace=prod / --all-namespaces) 
@@ -232,3 +232,4 @@ systemctl restart kubelet
 
 kubectl uncordon <NODENAME>
 
+https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
