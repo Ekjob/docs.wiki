@@ -218,3 +218,17 @@ https://github.com/kubernetes/community/blob/master/contributors/devel/sig-archi
 
 https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md
 
+## Kubeadm - upgrade
+
+kubectl drain <NODENAME>
+
+apt-get upgrade -y kubeadm=1.12.0-00
+
+apt-get upgrade -y kubelet=1.12.0-00
+
+kubeadm upgrade node config --kubelet-version v1.12.0
+
+systemctl restart kubelet
+
+kubectl uncordon <NODENAME>
+
