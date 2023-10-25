@@ -1,14 +1,12 @@
-### Imperative
+## Imperative
 
-list pods
+# list pods
 
 kubectl get pods (--namespace=prod / --all-namespaces) 
 
 Create an NGINX Pod
 
 kubectl run nginx --image=nginx
-
-
 
 Generate POD Manifest YAML file (-o yaml). Don't create it(--dry-run)
 
