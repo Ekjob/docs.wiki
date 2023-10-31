@@ -221,3 +221,33 @@ systemctl restart kubelet
 kubectl uncordon <NODENAME>
 
 https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+
+# Backup and restore methods
+
+## Backup - resource configs
+
+### Backup all resource configs to a file
+kubectl get all -all-namespaces -o yaml > all-deploy-services.yaml
+
+### Use backup solution
+Velero (ark) by Heptio
+
+## Backup - etcd
+
+### backup data dir etcd.service
+--data-dir=/var/lib/etcd
+
+### Create snapshot of etcd database
+ETCDCTL_API=3 etcdctl snapshot save (/path/to/store/the/file)snapshot.db
+
+### Check the status of the snapshot
+ETCDCTL_API=3 etcdctl snapshot status snapshot.db
+
+### Restore a snapshot
+service kube-apiserver stop
+
+
+
+
+
+
