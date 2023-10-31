@@ -246,6 +246,17 @@ ETCDCTL_API=3 etcdctl snapshot status snapshot.db
 ### Restore a snapshot
 service kube-apiserver stop
 
+ETCDCTL_API=3 etcdctl snapshot restore snapshot.db --data-dir /var/lib/etcd-from-backup
+
+systemctl daemon-reload
+
+service etcd restart
+etcd.service
+  --data-dir=/var/lib/etcd-from-backup
+
+service kube-apiserver start
+
+![image](https://github.com/Ekjob/docs/assets/24828703/d7c9fbab-f04d-4650-ba16-5ffca36ec8b2)
 
 
 
