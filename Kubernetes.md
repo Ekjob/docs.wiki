@@ -299,3 +299,54 @@ https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#back
 https://github.com/etcd-io/website/blob/main/content/en/docs/v3.5/op-guide/recovery.md
 https://www.youtube.com/watch?v=qRPNuT080Hk
 
+# RBAC
+
+## Create roles
+
+![image](https://github.com/Ekjob/docs/assets/24828703/509483bc-251e-48d0-ae2a-99815e8beec5)
+
+https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+
+### Create role
+kubectl create -f developer-role.yaml
+
+## Bind roles
+
+![image](https://github.com/Ekjob/docs/assets/24828703/ff426123-3695-40be-bf31-5e955eea4fe3)
+
+### Bind role
+kubectl create -f devuser-developer-binding.yaml
+
+### View roles
+kubectl het roles
+
+### View role bindings
+kubectl get rolebindings
+
+### View details of role
+kubectl describe role developer
+
+### Check access (as user)
+kubectl auth can-i create deployments (--as dev-user) (--namespace test)
+kubectl auth can-i delete nodes (--as dev-user) (--namespace test)
+
+### Grant access to specific resources
+
+![image](https://github.com/Ekjob/docs/assets/24828703/71d4e364-d85e-4d75-a35e-da433c57579d)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
