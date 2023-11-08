@@ -339,6 +339,8 @@ kubectl auth can-i delete nodes (--as dev-user) (--namespace test)
 
 ![image](https://github.com/Ekjob/docs/assets/24828703/abcdb31d-ee93-4082-9714-9821f9fe8988)
 
+![image](https://github.com/Ekjob/docs/assets/24828703/65212f9a-9a1e-4a15-8449-9c94a2cca6a4)
+
 
 
 
