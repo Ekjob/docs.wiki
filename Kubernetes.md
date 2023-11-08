@@ -334,6 +334,10 @@ kubectl auth can-i delete nodes (--as dev-user) (--namespace test)
 
 ![image](https://github.com/Ekjob/docs/assets/24828703/71d4e364-d85e-4d75-a35e-da433c57579d)
 
+# Cluster roles and role bindings
+
+![image](https://github.com/Ekjob/docs/assets/24828703/abcdb31d-ee93-4082-9714-9821f9fe8988)
+
 
 
 
