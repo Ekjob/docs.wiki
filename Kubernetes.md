@@ -328,6 +328,7 @@ kubectl describe role developer
 
 ### Check access (as user)
 kubectl auth can-i create deployments (--as dev-user) (--namespace test)
+
 kubectl auth can-i delete nodes (--as dev-user) (--namespace test)
 
 ### Grant access to specific resources
