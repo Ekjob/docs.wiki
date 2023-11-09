@@ -11,6 +11,8 @@
 
 # ProxMox Setup for PCIe Passthrough
 
+SOURCE: https://youtu.be/_hOBAGKLQkI?si=Uvv9PX-Ukc_MgzB_
+
 ## -Legacy Systems; Add IOMMU Support-
 
 nano /etc/default/grub
