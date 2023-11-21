@@ -88,16 +88,19 @@ Zoek alle IPv4 adressen:
 
 ·         ip -4 a
 
-SSH
+# SSH
 
-SSH hostkey deleten
+## SSH hostkey deleten
 
-·         ssh-keygen -R <IP_ADDRESS>
+ssh-keygen -R <IP_ADDRESS>
 
+## List installed packages Debian
 
-List installed packages Debian
+sudo apt list --installed | grep <name>
 
-·         sudo apt list --installed | grep <name>
+## Create ssh keys
+
+ssh-keygen -t ed25519
 
 LDAP
 
