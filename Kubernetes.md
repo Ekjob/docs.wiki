@@ -1,3 +1,11 @@
+# Login
+
+## Kubeconfig
+
+### Set env variable
+export KUBECONFIG=/etc/kubernetes/admin.conf
+
+
 # Imperative
 
 ## list pods
