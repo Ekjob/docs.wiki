@@ -371,8 +371,24 @@ arp
 
 list arp table (namespace)
 ip netns exec <NAME> arp
-or
 
+List routes (host)
+ip route
+
+list routes (namespace)
+ip netns exec <NAME> route
+
+Add virtual ethernet link
+sudo ip link add veth-red type veth peer name veth-blue
+
+Connect virtual ethernet link to namespace
+sudo ip link set veth-red netns red
+
+Set ip on namespace virtual ethernet adapter
+sudo ip -n red addr add 192.168.15.1 dev veth-red
+
+Bring up virtual ethernet adapter
+sudo ip -n blue link set veth-blue up
 
 
 
