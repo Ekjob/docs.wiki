@@ -393,6 +393,10 @@ ip netns exec <NAME> route
 
 sudo ip link add veth-red type veth peer name veth-blue
 
+## Delete virtual ethernet link
+
+sudo ip -n red link del veth-red
+
 ## Connect virtual ethernet link to namespace
 
 sudo ip link set veth-red netns red
@@ -409,7 +413,9 @@ sudo ip -n blue link set veth-blue up
 
 sudo ip link add v-net-0 type bridge
 
+## Bring up Linux bridge
 
+sudo ip link set dev v-net-0 up
 
 
 
