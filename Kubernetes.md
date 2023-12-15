@@ -353,19 +353,19 @@ kubectl auth can-i delete nodes (--as dev-user) (--namespace test)
 
 # Network namespaces
 
-Create network namespace
+## Create network namespace
 
 ip netns add <NAME>
 
-List network namespace
+## List network namespace
 
 ip netns
 
-List interfaces (host)
+## List interfaces (host)
 
 ip link
 
-List interface (namespace)
+## List interface (namespace)
 
 ip netns exec <NAME> ip link
 
@@ -373,39 +373,41 @@ or
 
 ip link -n <NAME>
 
-List arp table (host)
+## List arp table (host)
 
 arp
 
-list arp table (namespace)
+## list arp table (namespace)
 
 ip netns exec <NAME> arp
 
-List routes (host)
+## List routes (host)
 
 ip route
 
-list routes (namespace)
+## list routes (namespace)
 
 ip netns exec <NAME> route
 
-Add virtual ethernet link
+## Add virtual ethernet link
 
 sudo ip link add veth-red type veth peer name veth-blue
 
-Connect virtual ethernet link to namespace
+## Connect virtual ethernet link to namespace
 
 sudo ip link set veth-red netns red
 
-Set ip on namespace virtual ethernet adapter
+## Set ip on namespace virtual ethernet adapter
 
 sudo ip -n red addr add 192.168.15.1 dev veth-red
 
-Bring up virtual ethernet adapter
+## Bring up virtual ethernet adapter
 
 sudo ip -n blue link set veth-blue up
 
+## Create Linux bridge
 
+sudo ip link add v-net-0 type bridge
 
 
 
