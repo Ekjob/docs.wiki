@@ -1,2 +1,1 @@
-sudo rkhunter --update
-sudo rkhunter --propupd
+sudo rkhunter --update && sudo rkhunter --propupd
